@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRIMART_SHOP — Обери свій дизайн та замовляй</title>
+  <meta name="description" content="GRIMART_SHOP: DTF-друк на футболках, худі та вашому одязі від 1 штуки. А4, А3 та індивідуальний дизайн.">
+  <link rel="icon" type="image/png" href="./assets/grimart-avatar-blue.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="status-bar" class="status-bar" role="region" aria-label="Статус магазину">
+    <div class="container status-bar__inner">
+      <span id="status-badge" class="status-badge">Скоро перезапуск · Знижка −10%</span>
+      <p id="status-text" class="status-bar__text"></p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/grimart-logo-sticker.png" alt="Логотип GRIM ART" class="brand__logo">
+        <span class="brand__name" data-brand-name>GRIMART_SHOP</span>
+      </a>
+      <nav class="nav" aria-label="Навігація">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#formats">Формати A4 / A3</a>
+        <a href="#why-dtf">Про DTF</a>
+        <a href="#faq">Питання</a>
+      </nav>
+      <a id="header-bot-link" class="btn btn--primary btn--sm" href="#contact" target="_blank" rel="noopener">
+        Замовити в Telegram
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow"><span data-tagline>Обери свій дизайн та замовляй</span></p>
+          <h1>DTF-друк на одязі з твоїм характером</h1>
+          <p class="hero-subtitle">
+            Переносимо будь-які принти, логотипи та ілюстрації на футболки, худі або твій власний одяг.
+            Стійка плівка не тріскається, витримує 50+ прань і друкується від 1 штуки.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn--primary">Розрахувати ціну</a>
+            <a id="hero-bot-link" href="#contact" class="btn btn--ghost" target="_blank" rel="noopener">Відкрити Telegram-бота</a>
+          </div>
+          <ul class="hero-stats" aria-label="Базові ціни">
+            <li><strong>від 350 ₴</strong><span>на вашому одязі</span></li>
+            <li><strong>від 540 ₴</strong><span>наша футболка + принт</span></li>
+            <li><strong>від 1 310 ₴</strong><span>наше худі + принт</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card__top">
+              <span class="pill">Фірмовий стиль GRIM ART</span>
+              <span class="pill pill--blue">DTF A4 / A3</span>
+            </div>
+            <div class="hero-card__media">
+              <img src="./assets/grimart-hoodie-3d-web.png" alt="3D приклад худі GRIM ART" class="hero-hoodie-img">
+            </div>
+            <div class="hero-card__bottom">
+              <span>Готовий принт або індивідуальний дизайн під ключ</span>
+              <a id="hero-insta-link" href="https://www.instagram.com/grimart_shop/" target="_blank" rel="noopener">@grimart_shop</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Онлайн-калькулятор GRIMART_SHOP</p>
+          <h2>Збери замовлення за 30 секунд</h2>
+          <p>Точні ціни за актуальним прайсом. Свій макет або індивідуальний дизайн можна одразу передати в нашого Telegram-бота.</p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-controls">
+            <div class="control-block">
+              <h3>1. Обери річ</h3>
+              <div id="garment-options" class="option-grid" role="radiogroup" aria-label="Вибір виробу"></div>
+            </div>
+
+            <div class="control-block">
+              <h3>2. Формат і сторони друку</h3>
+              <div id="size-options" class="option-grid option-grid--2" role="radiogroup" aria-label="Розмір та сторони"></div>
+            </div>
+
+            <div class="control-block">
+              <label class="toggle-card" for="custom-design-toggle">
+                <input type="checkbox" id="custom-design-toggle">
+                <span class="toggle-card__text">
+                  <strong>Потрібен індивідуальний дизайн</strong>
+                  <span id="custom-design-note">Розробимо унікальний макет з нуля під вашу ідею (+140 ₴ / +280 ₴ для худі)</span>
+                </span>
+                <span id="custom-design-price" class="toggle-card__price">+140 ₴</span>
+              </label>
+            </div>
+
+            <div class="control-block control-row">
+              <div>
+                <h3>3. Колір виробу</h3>
+                <div id="color-options" class="swatch-row" role="radiogroup" aria-label="Колір виробу"></div>
+              </div>
+              <div>
+                <h3>4. Кількість (шт.)</h3>
+                <div class="qty-box">
+                  <button type="button" class="qty-btn" id="qty-minus" aria-label="Зменшити кількість">−</button>
+                  <input type="number" id="qty-input" min="1" max="500" value="1" aria-label="Кількість штук">
+                  <button type="button" class="qty-btn" id="qty-plus" aria-label="Збільшити кількість">+</button>
+                </div>
+                <div class="qty-presets">
+                  <button type="button" class="chip" data-qty="1">1 шт.</button>
+                  <button type="button" class="chip" data-qty="5">5 шт. (−10%)</button>
+                  <button type="button" class="chip" data-qty="10">10 шт. (−15%)</button>
+                  <button type="button" class="chip" data-qty="20">20 шт. (−20%)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-preview-strip">
+              <svg id="garment-svg" viewBox="0 0 220 190" class="mini-garment-svg" aria-label="Схема розміщення принта">
+                <path id="garment-body" d="M68 22 L88 15 Q110 28 132 15 L152 22 L192 50 L178 82 L154 68 L154 176 L66 176 L66 68 L42 82 L28 50 Z" fill="#171b26" stroke="#2f3a52" stroke-width="2"/>
+                <path id="garment-hood" d="M88 22 Q110 4 132 22 Q128 34 110 34 Q92 34 88 22 Z" fill="#171b26" stroke="#2f3a52" stroke-width="2" style="display:none"/>
+                <path id="garment-collar" d="M88 15 Q110 32 132 15" fill="none" stroke="#3c4a66" stroke-width="3" stroke-linecap="round"/>
+                <g id="print-zone" transform="translate(82, 54)">
+                  <rect x="0" y="0" width="56" height="72" rx="6" fill="rgba(18, 4, 219, 0.28)" stroke="#4f66ff" stroke-width="1.8" stroke-dasharray="4 3"/>
+                  <text x="28" y="40" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif" id="svg-print-label">A4</text>
+                </g>
+              </svg>
+              <div>
+                <span class="pill pill--blue" id="preview-label">Футболка · A4</span>
+                <p class="live-preview-strip__text">Колір: <strong id="preview-color-name">Чорний</strong> · <span id="preview-sides-note">1 сторона</span></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-label="Підсумок розрахунку">
+            <div class="summary-card">
+              <div class="summary-card__head">
+                <span class="summary-tag" id="summary-mode-tag">Передзамовлення −10%</span>
+                <h3>Твій розрахунок</h3>
+              </div>
+
+              <dl class="summary-list">
+                <div><dt>Виріб</dt><dd id="sum-garment">—</dd></div>
+                <div><dt>Формат</dt><dd id="sum-size">—</dd></div>
+                <div><dt>Колір</dt><dd id="sum-color">Чорний</dd></div>
+                <div><dt>Дизайн</dt><dd id="sum-design">Готовий макет</dd></div>
+                <div><dt>Кількість</dt><dd id="sum-qty">1 шт.</dd></div>
+                <div><dt>База за 1 шт.</dt><dd id="sum-unit-raw">—</dd></div>
+                <div id="sum-discount-row" hidden><dt id="sum-discount-label">Знижка</dt><dd id="sum-discount" class="accent-text">—</dd></div>
+              </dl>
+
+              <div class="summary-total">
+                <span>Разом:</span>
+                <strong id="sum-total">—</strong>
+              </div>
+
+              <div class="summary-actions">
+                <a id="calc-bot-cta" href="#contact" target="_blank" rel="noopener" class="btn btn--primary btn--full">
+                  Оформити в Telegram-боті
+                </a>
+                <button type="button" id="copy-order-btn" class="btn btn--ghost btn--full">
+                  Скопіювати розрахунок
+                </button>
+              </div>
+              <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+              <p class="summary-note">
+                Після переходу в бота ти одразу прикріпиш картинку або файл макета, а розрахунок підтягнеться автоматично.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats" class="section">
+      <div class="container">
+        <div class="formats-grid">
+          <div class="formats-card-img">
+            <img src="./assets/sizes-a4-a3.png" alt="Порівняння форматів друку A4 та A3">
+          </div>
+          <div>
+            <p class="eyebrow">Розміри нанесення</p>
+            <h2>Чим відрізняються A4 та A3</h2>
+            <p class="formats-lead">
+              <strong>A4 (210 × 297 мм)</strong> — акуратний центральний принт на груди або спину, ідеально для графіки та логотипів.
+            </p>
+            <p class="formats-lead">
+              <strong>A3 (297 × 420 мм)</strong> — великий помітний принт на всю спину чи передню частину футболки / худі оверсайз.
+            </p>
+            <div class="price-mini-table">
+              <div><span>Футболка (1 сторона)</span><strong>540 ₴ / 580 ₴</strong></div>
+              <div><span>Футболка (2 сторони)</span><strong>720 ₴ / 790 ₴</strong></div>
+              <div><span>Худі (1 сторона)</span><strong>1 310 ₴ / 1 345 ₴</strong></div>
+              <div><span>Худі (2 сторони)</span><strong>1 430 ₴ / 1 630 ₴</strong></div>
+              <div><span>На вашому одязі</span><strong>від 350 ₴</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-dtf" class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Якість DTF</p>
+          <h2>Чому принти тримаються роками</h2>
+        </div>
+        <div class="cards-grid cards-grid--4">
+          <article class="feature-card">
+            <span class="feature-num">01</span>
+            <h3>Еластична плівка</h3>
+            <p>Принт тягнеться разом із тканиною, не тріскається та приємний на дотик.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-num">02</span>
+            <h3>50+ прань</h3>
+            <p>Зберігає насичений колір при пранні навиворіт до 30–40 °C.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-num">03</span>
+            <h3>Будь-які деталі</h3>
+            <p>Складні градієнти, дрібний текст, фото та арти чудово лягають навіть на чорне.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-num">04</span>
+            <h3>Індивідуальний підхід</h3>
+            <p>Друкуємо від 1 одиниці або допомагаємо розробити дизайн спеціально під тебе.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Часті запитання</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Який файл краще надіслати для друку?</summary>
+            <p>Найкраще підходить PNG без фону у високій якості, PDF або PSD. Якщо є лише картинка з інтернету чи ідея словами — кидайте в Telegram-бота, допоможемо підготувати.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Чи можна надрукувати на моїй футболці або худі?</summary>
+            <p>Так! Вартість друку на вашому одязі стартує від 350 ₴. Головне, щоб тканина була з бавовни або витримувала температуру термопреса.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Як зараз працює магазин?</summary>
+            <p id="faq-status-answer">Зараз оновлюємо обладнання та збираємо лист очікування / передзамовлення зі знижкою −10% до відкриття.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section--alt cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-brand">
+            <img src="./assets/grimart-round-sticker.png" alt="Стікер @grimart_shop" class="cta-sticker">
+            <div>
+              <p class="eyebrow">GRIMART_SHOP · @grimart_shop</p>
+              <h2>Оформити передзамовлення або записатися на запуск</h2>
+              <p>Переходь у Telegram-бота, щоб надіслати макет, або пиши в наш Instagram.</p>
+            </div>
+          </div>
+          <div class="cta-buttons">
+            <a id="footer-bot-link" href="https://t.me/" target="_blank" rel="noopener" class="btn btn--primary">Telegram-бот</a>
+            <a id="footer-insta-link" href="https://www.instagram.com/grimart_shop/" target="_blank" rel="noopener" class="btn btn--ghost">Instagram</a>
+            <a id="footer-manager-link" href="https://t.me/" target="_blank" rel="noopener" class="btn btn--ghost">Менеджер</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-brand-name>GRIMART_SHOP</span>
+      <a id="footer-insta-text" href="https://www.instagram.com/grimart_shop/" target="_blank" rel="noopener">@grimart_shop</a>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
