@@ -1,0 +1,42 @@
+{
+  "brand_name": "GRIMART_SHOP",
+  "city": "Україна",
+  "currency": "₴",
+  "mode": "preorder",
+  "preorder_discount_percent": 10,
+  "instagram_handle": "@grimart_shop",
+  "instagram_url": "https://www.instagram.com/grimart_shop/",
+  "manager_username": "@your_manager_nick",
+  "site_url": "https://example.com",
+  "garments": [
+    {
+      "id": "tshirt",
+      "name": "Футболка",
+      "custom_design_fee": 140,
+      "prices": { "a4_1": 540, "a3_1": 580, "a4_2": 720, "a3_2": 790 }
+    },
+    {
+      "id": "hoodie",
+      "name": "Худі",
+      "custom_design_fee": 280,
+      "prices": { "a4_1": 1310, "a3_1": 1345, "a4_2": 1430, "a3_2": 1630 }
+    },
+    {
+      "id": "client_item",
+      "name": "На вашому одязі",
+      "custom_design_fee": 140,
+      "prices": { "a4_1": 350, "a3_1": 390, "a4_2": 530, "a3_2": 600 }
+    }
+  ],
+  "print_variants": [
+    { "id": "a4_1", "name": "З однієї сторони · A4" },
+    { "id": "a3_1", "name": "З однієї сторони · A3" },
+    { "id": "a4_2", "name": "З двох сторін · A4" },
+    { "id": "a3_2", "name": "З двох сторін · A3" }
+  ],
+  "bulk_discounts": [
+    { "min_qty": 20, "percent": 20 },
+    { "min_qty": 10, "percent": 15 },
+    { "min_qty": 5, "percent": 10 }
+  ]
+}
