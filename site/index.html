@@ -96,7 +96,19 @@
                     </div>
 
                     <div class="hero-hoodie-frame">
-                      <img src="./assets/grimart-hoodie-3d-web.png" alt="3D худі GRIM ART" class="crt-hoodie-img">
+                      <div class="holo-header">
+                        <span>HOLO_01 :: TEE.3D</span>
+                        <span id="holo-status">INIT...</span>
+                      </div>
+                      <canvas id="holo-canvas" class="holo-canvas" aria-label="Інтерактивна 3D-голограма футболки — потягніть для обертання"></canvas>
+                      <div class="holo-controls">
+                        <span class="holo-drag-hint">↻ 360°</span>
+                        <div class="holo-btns">
+                          <button type="button" id="holo-mode-btn" class="holo-btn is-active">[WIRE]</button>
+                          <button type="button" id="holo-auto-btn" class="holo-btn is-active">[SPIN:ON]</button>
+                          <button type="button" id="holo-reset-btn" class="holo-btn">[RST]</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -345,5 +357,6 @@
 
   <script src="./config.js"></script>
   <script src="./app.js"></script>
+  <script src="./hologram.js"></script>
 </body>
 </html>
