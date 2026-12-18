@@ -3,10 +3,10 @@
   if (!cfg) return;
 
   const COLORS = [
-    { id: "black", name: "Чорний", fill: "#171b26", stroke: "#2f3a52" },
-    { id: "white", name: "Білий", fill: "#eef1f8", stroke: "#c4cbe0" },
-    { id: "blue", name: "Синій фірмовий", fill: "#1b28b8", stroke: "#485bff" },
-    { id: "graphite", name: "Графіт", fill: "#383f4d", stroke: "#59647a" }
+    { id: "black", name: "Чорний", dot: "#111610", fill: "#0b1409", stroke: "#b6f26b" },
+    { id: "white", name: "Білий", dot: "#e7ffba", fill: "#28401b", stroke: "#ddff9e" },
+    { id: "blue", name: "Синій фірмовий", dot: "#2652ff", fill: "#142910", stroke: "#b6f26b" },
+    { id: "graphite", name: "Графіт", dot: "#55614a", fill: "#192914", stroke: "#a0d95a" }
   ];
 
   const GARMENT_SHAPES = {
@@ -18,8 +18,8 @@
   const PRINT_TRANSFORMS = {
     a4_1: { transform: "translate(84, 58) scale(0.92)", label: "A4" },
     a3_1: { transform: "translate(76, 48) scale(1.22)", label: "A3" },
-    a4_2: { transform: "translate(84, 58) scale(0.92)", label: "A4 ×2" },
-    a3_2: { transform: "translate(76, 48) scale(1.22)", label: "A3 ×2" }
+    a4_2: { transform: "translate(84, 58) scale(0.92)", label: "A4×2" },
+    a3_2: { transform: "translate(76, 48) scale(1.22)", label: "A3×2" }
   };
 
   const state = {
@@ -27,11 +27,12 @@
     variantId: cfg.printVariants[0].id,
     colorId: COLORS[0].id,
     customDesign: false,
-    qty: 1
+    qty: 1,
+    printIdea: ""
   };
 
   function formatMoney(amount) {
-    return `${Math.round(amount).toLocaleString("uk-UA")} ${cfg.currency}`;
+    return `${Math.round(amount).toLocaleString("uk-UA")}\u00A0${cfg.currency}`;
   }
 
   function getDiscountInfo(qty) {
@@ -68,14 +69,13 @@
 
   function buildBotDeepLink(calc) {
     if (!cfg.telegramBotUsername) return "#contact";
-    // Telegram ?start= payload max 64 chars [A-Za-z0-9_-]
     const designFlag = state.customDesign ? 1 : 0;
     const payload = `o--${calc.garment.id}--${calc.variant.id}--${calc.qty}--${designFlag}`;
     return `https://t.me/${cfg.telegramBotUsername}?start=${encodeURIComponent(payload)}`;
   }
 
   function applyStaticBrandInfo() {
-    document.title = `${cfg.brandName} — Обери свій дизайн та замовляй`;
+    document.title = `${cfg.brandName} :: CRT_TV`;
     document.querySelectorAll("[data-brand-name]").forEach((el) => {
       el.textContent = cfg.brandName;
     });
@@ -87,7 +87,7 @@
     document.getElementById("status-badge").textContent = banner.badge;
     document.getElementById("status-text").textContent = banner.text;
     document.getElementById("summary-mode-tag").textContent =
-      cfg.mode === "preorder" ? `Передзамовлення −${cfg.preorderDiscountPercent}%` : "В наявності";
+      cfg.mode === "preorder" ? `PREORDER −${cfg.preorderDiscountPercent}%` : "ONLINE";
 
     const faqStatus = document.getElementById("faq-status-answer");
     if (faqStatus) faqStatus.textContent = banner.text;
@@ -121,7 +121,7 @@
             <span class="option-btn__title">${g.name}</span>
             <span class="option-btn__meta">
               <span>${g.note}</span>
-              <span class="option-btn__price">від ${formatMoney(g.prices.a4_1)}</span>
+              <span class="option-btn__price">від\u00A0${formatMoney(g.prices.a4_1)}</span>
             </span>
           </button>`;
       })
@@ -146,7 +146,7 @@
       const active = c.id === state.colorId ? "is-active" : "";
       return `
         <button type="button" class="swatch-btn ${active}" data-color="${c.id}">
-          <span class="swatch-dot" style="background:${c.fill}"></span>
+          <span class="swatch-dot" style="background:${c.dot}"></span>
           <span>${c.name}</span>
         </button>`;
     }).join("");
@@ -195,7 +195,7 @@
     document.getElementById("sum-design").textContent = state.customDesign
       ? `Індивідуальний (+${formatMoney(calc.designFee)})`
       : "Готовий макет";
-    document.getElementById("sum-qty").textContent = `${calc.qty} шт.`;
+    document.getElementById("sum-qty").textContent = `${calc.qty}\u00A0шт.`;
     document.getElementById("sum-unit-raw").textContent = formatMoney(calc.unitRaw);
     document.getElementById("sum-total").textContent = formatMoney(calc.total);
 
@@ -212,7 +212,43 @@
     updatePreview(calc);
   }
 
+  function scrollInsideTv(selector) {
+    const container = document.getElementById("tv-scroll");
+    const target = document.querySelector(selector);
+    if (!container || !target) return;
+    const top = target.offsetTop - 12;
+    container.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function savePrintIdea() {
+    const input = document.getElementById("idea-input");
+    const msg = document.getElementById("idea-saved-msg");
+    const ideaLine = document.getElementById("preview-idea-line");
+    const val = (input.value || "").trim();
+    if (!val) return;
+    state.printIdea = val;
+    ideaLine.hidden = false;
+    ideaLine.textContent = `Ідея принта: "${val}"`;
+    msg.textContent = `[OK] Збережено в заявку: "${val}"`;
+    input.value = "";
+  }
+
   function bindEvents() {
+    document.querySelectorAll("[data-jump]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        scrollInsideTv(el.dataset.jump);
+      });
+    });
+
+    document.getElementById("idea-save-btn").addEventListener("click", savePrintIdea);
+    document.getElementById("idea-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        savePrintIdea();
+      }
+    });
+
     document.getElementById("garment-options").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-garment]");
       if (!btn) return;
@@ -259,15 +295,19 @@
 
     document.getElementById("copy-order-btn").addEventListener("click", async () => {
       const c = calculateTotals();
-      const text = [
+      const lines = [
         `Заявка в ${cfg.brandName}:`,
         `• Виріб: ${c.garment.name}`,
         `• Формат: ${c.variant.name}`,
         `• Колір: ${c.color.name}`,
         `• Дизайн: ${state.customDesign ? "Індивідуальний дизайн" : "Свій макет"}`,
-        `• Кількість: ${c.qty} шт.${c.discount.percent ? ` (−${c.discount.percent}%)` : ""}`,
+        `• Кількість: ${c.qty} шт.${c.discount.percent ? ` (-${c.discount.percent}%)` : ""}`,
         `• Орієнтовно: ${formatMoney(c.total)}`
-      ].join("\n");
+      ];
+      if (state.printIdea) {
+        lines.push(`• Ідея принта: ${state.printIdea}`);
+      }
+      const text = lines.join("\n");
 
       const feedback = document.getElementById("copy-feedback");
       try {
